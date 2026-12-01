@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #080817;
+    --bg-surface: rgba(13, 14, 36, 0.78);
+    --bg-surface-elevated: rgba(18, 20, 48, 0.88);
+    --gold-primary: #d4af37;
+    --gold-light: #f4e19c;
+    --gold-deep: #9e7b1c;
+    --indigo-accent: #6366f1;
+    --electric-blue: #38bdf8;
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    background-color: #080817;
+    color: #f1f5f9;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #080817;
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 3px;
+  }
+}
+
+/* Luxury Metallic Gold Typography */
+.text-gold-gradient {
+  background: linear-gradient(
+    125deg,
+    #fff6d1 0%,
+    #e8c458 28%,
+    #d4af37 52%,
+    #f9e7a1 76%,
+    #b68c24 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-violet {
+  background: linear-gradient(120deg, #f4e19c 0%, #d4af37 45%, #818cf8 85%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Surface Cards (No backdrop-filter over WebGL for fast rendering) */
+.cosmic-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(18, 20, 48, 0.88) 0%,
+    rgba(10, 11, 28, 0.92) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  box-shadow:
+    0 20px 50px -15px rgba(2, 2, 12, 0.75),
+    inset 0 1px 0 0 rgba(255, 240, 195, 0.07);
+}
+
+.cosmic-panel-hover {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cosmic-panel-hover:hover {
+  border-color: rgba(212, 175, 55, 0.42);
+  box-shadow:
+    0 28px 65px -16px rgba(2, 2, 12, 0.85),
+    0 0 36px -12px rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 0 rgba(255, 243, 200, 0.15);
+}
+
+/* Animated Gold Border Accent */
+@keyframes borderShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gold-shimmer-ring {
+  background: linear-gradient(
+    120deg,
+    rgba(212, 175, 55, 0.9),
+    rgba(99, 102, 241, 0.65),
+    rgba(244, 225, 156, 0.95),
+    rgba(56, 189, 248, 0.65),
+    rgba(212, 175, 55, 0.9)
+  );
+  background-size: 250% 250%;
+  animation: borderShimmer 6s ease infinite;
+}
+
+/* Gold Primary Button Glow */
+.btn-gold-primary {
+  background: linear-gradient(135deg, #e5c158 0%, #d4af37 52%, #b58c20 100%);
+  color: #080817;
+  font-weight: 600;
+  box-shadow:
+    0 10px 30px -8px rgba(212, 175, 55, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.btn-gold-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 38px -6px rgba(212, 175, 55, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-gold-outline {
+  background: rgba(15, 17, 42, 0.72);
+  color: #f4e19c;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-gold-outline:hover {
+  transform: translateY(-2px);
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(244, 225, 156, 0.65);
+  box-shadow: 0 10px 28px -8px rgba(212, 175, 55, 0.28);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080817;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer-ring {
+    animation: none;
+  }
+}
